@@ -21,12 +21,12 @@ test('menu category tabs switch the visible dishes', async ({ page }) => {
   await expect(page.getByText('Ember-Charred Olives')).toHaveCount(0);
 
   await page.getByRole('tab', { name: 'Drinks' }).click();
-  await expect(page.getByText('Smoked Rosemary Fizz')).toBeVisible();
-  await expect(page.getByText('Blood Orange Spritz')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Smoked Rosemary Fizz', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Blood Orange Spritz', exact: true })).toBeVisible();
 });
 
 test('reservation dialog stays open for inner clicks and closes with Escape', async ({ page }) => {
-  await page.getByRole('button', { name: 'Reserve a Table', exact: true }).click();
+  await page.locator('#home').getByRole('button', { name: 'Reserve a Table', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
 
