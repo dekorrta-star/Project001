@@ -74,6 +74,7 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
         aria-labelledby={titleId}
         aria-describedby={noticeId}
         className="w-full max-w-lg rounded-2xl bg-cream p-8 shadow-2xl sm:p-10"
+        onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
