@@ -5,7 +5,7 @@ export function WhatsAppButton() {
   const [noticeOpen, setNoticeOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6">
+    <div className="group fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6">
       {/* Click notice */}
       {noticeOpen && (
         <div
