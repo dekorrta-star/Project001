@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { X, CalendarCheck, Info } from 'lucide-react';
 import { PLACEHOLDERS } from '@/data/site';
 
@@ -7,26 +7,53 @@ interface ReserveModalProps {
   onClose: () => void;
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ReserveModal({ open, onClose }: ReserveModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const titleId = useId();
+  const noticeId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    setSubmitted(false);
+
+    const dialog = dialogRef.current;
+    dialog?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      previouslyFocused.current?.focus();
+      previouslyFocused.current = null;
     };
   }, [open, onClose]);
-
-  useEffect(() => {
-    if (!open) setSubmitted(false);
-  }, [open]);
 
   if (!open) return null;
 
@@ -39,13 +66,14 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
     <div
       className="fixed inset-0 z-[60] flex items-end justify-center bg-charcoal-900/70 p-4 backdrop-blur-sm sm:items-center"
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={noticeId}
         className="w-full max-w-lg rounded-2xl bg-cream p-8 shadow-2xl sm:p-10"
-        onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -57,6 +85,7 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
           <button
             onClick={onClose}
             aria-label="Close reservation form"
+            autoFocus
             className="rounded-full p-1.5 text-charcoal-400 transition-colors hover:bg-charcoal-100 hover:text-charcoal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal-800"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -76,7 +105,10 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
           </div>
         ) : (
           <>
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-gold-500/30 bg-gold-500/10 px-4 py-3">
+            <div
+              id={noticeId}
+              className="mt-4 flex items-start gap-2 rounded-lg border border-gold-500/30 bg-gold-500/10 px-4 py-3"
+            >
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-charcoal-600">
                 Demo mode: submitting does not send anything or book a table.

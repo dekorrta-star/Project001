@@ -21,22 +21,25 @@ export function Footer() {
               A fictional wood-fired fine-dining concept, built as a website
               demonstration. Not a real restaurant.
             </p>
-            <div className="mt-5 flex gap-3">
+            <div className="mt-5 flex items-center gap-3">
               {[
-                { icon: Instagram, label: 'Instagram (demo link)' },
-                { icon: Facebook, label: 'Facebook (demo link)' },
-                { icon: Twitter, label: 'Twitter (demo link)' },
+                { icon: Instagram, label: 'Instagram — demo placeholder, no page linked' },
+                { icon: Facebook, label: 'Facebook — demo placeholder, no page linked' },
+                { icon: Twitter, label: 'Twitter — demo placeholder, no page linked' },
               ].map(({ icon: Icon, label }) => (
-                <a
+                <span
                   key={label}
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
+                  role="img"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 transition-all duration-300 hover:border-gold-400 hover:bg-gold-400 hover:text-charcoal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
+                  title="Demo placeholder — no page linked"
+                  className="flex h-10 w-10 cursor-default items-center justify-center rounded-full border border-cream/20 text-cream/60"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </span>
               ))}
+              <span className="rounded-full border border-gold-500/40 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-gold-400">
+                Demo
+              </span>
             </div>
           </div>
 

@@ -107,8 +107,9 @@ export const MENU: Record<MenuCategory, { label: string; items: MenuItem[] }> = 
       },
       {
         name: 'Blood Orange Spritz',
-        description: 'Blood orange, bitter botanicals, sparkling wine (or zero-proof)',
+        description: 'Blood orange, bitter botanicals, sparkling water, fresh citrus',
         price: '$9',
+        tags: ['Mocktail'],
       },
       {
         name: 'Cucumber Mint Cooler',
@@ -195,7 +196,6 @@ export const TESTIMONIALS = [
 
 export const PLACEHOLDERS = {
   phone: '+1 (000) 000-0000',
-  whatsappUrl: 'https://wa.me/000000000000',
   email: 'hello@example.com',
   address: ['123 Demo Street, Suite 000', 'Sample City, SC 00000'],
   hours: [
