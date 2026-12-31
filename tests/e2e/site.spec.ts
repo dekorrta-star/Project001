@@ -61,7 +61,7 @@ test('mobile navigation opens, navigates to a section and closes', async ({ page
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('button', { name: 'Close menu' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Gallery', exact: true }).click();
+  await page.locator('header').getByRole('button', { name: 'Gallery', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
   await expect(page.locator('#gallery')).toBeInViewport();
 });
